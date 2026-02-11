@@ -42,11 +42,11 @@ class Choice(models.Model):
 
 class Vote(models.Model):
 
-    poll_object = models.ForeignKey(Poll,on_delete=models.CASCADE)
+    poll_object = models.ForeignKey(Poll,on_delete=models.CASCADE,related_name="votes")
 
-    choice_object = models.ForeignKey(Choice,on_delete=models.CASCADE)
+    choice_object = models.ForeignKey(Choice,on_delete=models.CASCADE,related_name="votes")
 
-    owner = models.ForeignKey(User,on_delete=models.CASCADE)
+    owner = models.ForeignKey(User,on_delete=models.CASCADE,related_name="votes")
 
     created_at = models.DateTimeField(auto_now_add=True)
 
